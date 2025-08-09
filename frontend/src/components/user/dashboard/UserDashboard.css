@@ -1,0 +1,153 @@
+/* User Dashboard Styles */
+.user-dashboard {
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  min-height: calc(100vh - 56px); /* Adjust based on your header height */
+}
+
+/* Stat Cards */
+.stat-card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-left: 4px solid transparent;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+/* Task Table */
+.table {
+  margin-bottom: 0;
+}
+
+.table th {
+  border-top: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: #6c757d;
+  padding: 0.75rem 1.5rem;
+}
+
+.table td {
+  padding: 1rem 1.5rem;
+  vertical-align: middle;
+  border-color: #edf2f9;
+}
+
+.task-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.task-row:hover {
+  background-color: #f8f9fa;
+}
+
+/* Badges */
+.badge {
+  font-weight: 500;
+  padding: 0.4em 0.8em;
+  border-radius: 4px;
+  text-transform: capitalize;
+  font-size: 0.75rem;
+}
+
+/* Progress Bars */
+.progress {
+  height: 4px;
+  border-radius: 2px;
+  background-color: #e9ecef;
+  overflow: visible;
+}
+
+.progress-bar {
+  border-radius: 2px;
+}
+
+/* Upcoming Tasks */
+.upcoming-task-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #edf2f9;
+}
+
+.upcoming-task-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: -0.5rem;
+}
+
+/* Quick Actions */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn svg {
+  margin-right: 0.5rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+  .user-dashboard {
+    padding: 1rem;
+  }
+  
+  .table-responsive {
+    border-radius: 0.5rem;
+    border: 1px solid #edf2f9;
+  }
+  
+  .table {
+    min-width: 600px;
+  }
+}
+
+/* Dark Mode Support */
+[data-bs-theme="dark"] .user-dashboard {
+  background-color: #1a1d21;
+  color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .stat-card,
+[data-bs-theme="dark"] .card {
+  background-color: #2a2e32;
+  border-color: #373b3e;
+}
+
+[data-bs-theme="dark"] .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #e9ecef;
+  --bs-table-border-color: #373b3e;
+}
+
+[data-bs-theme="dark"] .table th {
+  color: #adb5bd;
+}
+
+[data-bs-theme="dark"] .table-hover > tbody > tr:hover {
+  --bs-table-accent-bg: rgba(255, 255, 255, 0.05);
+}
+
+[data-bs-theme="dark"] .progress {
+  background-color: #2a2e32;
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Browser Storage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .storage-section {
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .empty {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>Browser Storage Inspector</h1>
+    
+    <div class="storage-section">
+        <h2>Local Storage</h2>
+        <pre id="localStorageContent" class="empty">Loading local storage...</pre>
+    </div>
+    
+    <div class="storage-section">
+        <h2>Session Storage</h2>
+        <pre id="sessionStorageContent" class="empty">Loading session storage...</pre>
+    </div>
+    
+    <div class="storage-section">
+        <h2>Cookies</h2>
+        <pre id="cookiesContent" class="empty">Loading cookies...</pre>
+    </div>
+    
+    <div class="storage-section">
+        <h2>IndexedDB</h2>
+        <div id="indexedDBContent" class="empty">Checking IndexedDB databases...</div>
+    </div>
+
+    <script>
+        // Display Local Storage
+        try {
+            const localStorageData = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                try {
+                    // Try to parse as JSON, if it fails, use as is
+                    localStorageData[key] = JSON.parse(localStorage.getItem(key));
+                } catch (e) {
+                    localStorageData[key] = localStorage.getItem(key);
+                }
+            }
+            const lsContent = document.getElementById('localStorageContent');
+            if (Object.keys(localStorageData).length > 0) {
+                lsContent.textContent = JSON.stringify(localStorageData, null, 2);
+                lsContent.classList.remove('empty');
+            } else {
+                lsContent.textContent = 'No data in local storage';
+            }
+        } catch (e) {
+            document.getElementById('localStorageContent').textContent = 'Error accessing local storage: ' + e.message;
+        }
+
+        // Display Session Storage
+        try {
+            const sessionStorageData = {};
+            for (let i = 0; i < sessionStorage.length; i++) {
+                const key = sessionStorage.key(i);
+                try {
+                    sessionStorageData[key] = JSON.parse(sessionStorage.getItem(key));
+                } catch (e) {
+                    sessionStorageData[key] = sessionStorage.getItem(key);
+                }
+            }
+            const ssContent = document.getElementById('sessionStorageContent');
+            if (Object.keys(sessionStorageData).length > 0) {
+                ssContent.textContent = JSON.stringify(sessionStorageData, null, 2);
+                ssContent.classList.remove('empty');
+            } else {
+                ssContent.textContent = 'No data in session storage';
+            }
+        } catch (e) {
+            document.getElementById('sessionStorageContent').textContent = 'Error accessing session storage: ' + e.message;
+        }
+
+        // Display Cookies
+        try {
+            const cookies = document.cookie.split(';').reduce((cookies, cookie) => {
+                const [name, value] = cookie.split('=').map(c => c.trim());
+                cookies[name] = value;
+                return cookies;
+            }, {});
+            
+            const cookiesContent = document.getElementById('cookiesContent');
+            if (Object.keys(cookies).length > 0) {
+                cookiesContent.textContent = JSON.stringify(cookies, null, 2);
+                cookiesContent.classList.remove('empty');
+            } else {
+                cookiesContent.textContent = 'No cookies found';
+            }
+        } catch (e) {
+            document.getElementById('cookiesContent').textContent = 'Error accessing cookies: ' + e.message;
+        }
+
+        // Check IndexedDB
+        try {
+            const dbs = [];
+            const req = indexedDB.databases ? indexedDB.databases() : Promise.resolve([]);
+            
+            req.then(databases => {
+                const dbContent = document.getElementById('indexedDBContent');
+                if (databases && databases.length > 0) {
+                    const dbList = document.createElement('ul');
+                    databases.forEach(db => {
+                        const li = document.createElement('li');
+                        li.textContent = `${db.name} (v${db.version})`;
+                        dbList.appendChild(li);
+                    });
+                    dbContent.innerHTML = '';
+                    dbContent.appendChild(dbList);
+                } else {
+                    dbContent.textContent = 'No IndexedDB databases found';
+                }
+            }).catch(e => {
+                document.getElementById('indexedDBContent').textContent = 'Error checking IndexedDB: ' + e.message;
+            });
+        } catch (e) {
+            document.getElementById('indexedDBContent').textContent = 'Error checking IndexedDB: ' + e.message;
+        }
+    </script>
+</body>
+</html>
